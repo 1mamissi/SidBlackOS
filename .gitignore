@@ -1,0 +1,16 @@
+app/assets/images.js
+app/build/
+app/dist/
+deps/
+external-sandbox-v86/
+v86/
+*.apk
+*.idsig
+*.jks
+*.keystore
+*.p12
+*.pem
+pass
+local.sh
+.env
+__pycache__/

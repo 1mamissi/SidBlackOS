@@ -1,0 +1,27 @@
+#!/bin/sh
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+/bin/busybox --install -s /bin 2>/dev/null
+mount -t devtmpfs devtmpfs /dev
+exec </dev/ttyS0 >/dev/ttyS0 2>&1
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mkdir -p /dev/pts /root /tmp /work
+mount -t devpts devpts /dev/pts
+hostname sidvm
+export TERM=xterm HOME=/root USER=root SHELL=/bin/bash
+export PS1='\[\033[1;32m\]sid@vm\[\033[0m\]:\w# '
+stty rows 24 cols 44 -echoctl
+export PYTHONDONTWRITEBYTECODE=1 PYTHONUTF8=1
+size=48
+for opt in $(cat /proc/cmdline); do case "$opt" in sidwork=*) size=${opt#*=};; esac; done
+mount -t tmpfs -o size=${size}m tmpfs /work && cp /demo.sh /work/
+(stty raw -echo; exec python3 -IBu /guest.py) </dev/ttyS1 >/dev/ttyS1 2>/tmp/agent.log &
+cd /work
+echo "SidBlackOS VM  /  Alpine 3.21"
+uname -sr
+echo "RAM disk /work   |   offline"
+echo "Try: bash demo.sh"
+while true; do
+ setsid -c /bin/bash --noprofile --norc -i
+ sleep 1
+done

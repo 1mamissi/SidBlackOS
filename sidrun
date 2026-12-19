@@ -1,0 +1,24 @@
+#!/bin/sh
+set -eu
+umask 077
+tmp=$(mktemp /tmp/sid-XXXXXX)
+restore() { stty echo; rm -f "$tmp" "$tmp.b64"; }
+trap restore EXIT
+trap 'exit 1' INT TERM HUP
+stty -echo
+echo '::VM-READY::'
+while IFS= read -r -t 20 line; do
+  if [ "$line" = "." ]; then
+    base64 -d "$tmp.b64" > "$tmp"
+    if [ "$(wc -c < "$tmp")" -eq "$1" ]; then
+      stty echo
+      echo "${2:-bash} / $1 bytes"
+      if [ "$2" = python3 ]; then python3 "$tmp"; else bash "$tmp"; fi
+      exit 0
+    fi
+    break
+  fi
+  echo "$line" >> "$tmp.b64"
+done
+echo 'Transfer incomplete. Aborted.'
+exit 1

@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "v86Version": "0.5.458",
+  "memoryMiB": 512,
+  "capabilities": {
+    "startupPackages": true
+  },
+  "cmdline": "console=ttyS0,115200 quiet loglevel=3 rdinit=/init panic=-1 acpi=off pci=nomsi",
+  "assets": {
+    "bios": {
+      "path": "seabios.bin",
+      "sha256": "73e3f359102e3a9982c35fce98eb7cd08f18303ac7f1ba6ebfbe6cdc1c244d98",
+      "size": 131072
+    },
+    "vgaBios": {
+      "path": "vgabios.bin",
+      "sha256": "a4bc0d80cc3ca028c73dafa8fee396b8d054ce87ebd8abfbd31b06b437607880",
+      "size": 36352
+    },
+    "bzimage": {
+      "path": "bzimage",
+      "sha256": "a02b47898430dc42a609d9ce7fb76099ec29005351f9c7d25c27395f3350fdd4",
+      "size": 7696896
+    },
+    "initrd": {
+      "path": "initrd.img",
+      "sha256": "aa0cd0720b3d76aefc5f844210da91c4a444270a8d39d6ac32283b95d8b7a140",
+      "size": 27540153
+    }
+  },
+  "build": {
+    "alpine": "3.21.0",
+    "kernel": "6.12.114-r0",
+    "agentSource": "guest/agent/agent.c",
+    "agentSourceSha256": "bacee19f548cbbc7b7e52144a81c70eabea0a8691a2a778c6608b2f1bb930739",
+    "initSourceSha256": "e9fb260f3b4b23b48af7e382ca7e79fc380e6032b9556f3603c5e0ac7bd69f19",
+    "hostFilesystem": "virtio-9p/9p2000.L at /mnt",
+    "sourcesLockSha256": "742487bc8833a31090b10130b4498071905a75b47ca99000ad9a2cf5b295e973",
+    "modules": {
+      "netfs.ko.gz": "6e5001bda74eb744a1ee61d1b697436c7255370ee4059e011eeff283d727cbd9",
+      "9pnet.ko.gz": "e899113b68fa85f5e385006436eab22f4c2d174bb799e02329a09a7b91394c21",
+      "9pnet_virtio.ko.gz": "71f09b306facc0a054ebd8a4cb50162d10030ca339a44852a47bfd6911a6939c",
+      "9p.ko.gz": "dcd403b02cbfe358985d6212fdd38d0612360195a37f54e24da9be1bb39e3b2a",
+      "failover.ko.gz": "0da8f5c8af3d5343d7f922cb4830a0e7338f7b6b6d607627aeb0a046eec16d5e",
+      "net_failover.ko.gz": "b3500733f905b7198fec8b00c28151d02beec95904272d468e350561532e484b",
+      "virtio_net.ko.gz": "13d09f6397fd827e3928ab6d3727e1fab6c7f691d100b43aaf4301c0f5cd1ffc"
+    }
+  }
+}

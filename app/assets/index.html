@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' file: 'wasm-unsafe-eval'; style-src 'self' file: 'unsafe-inline';img-src 'self' file: data:;form-action 'none';worker-src blob:;base-uri 'none'">
+<title>SidBlackOS VM</title><link rel="stylesheet" href="xterm.css"><link rel="stylesheet" href="vm.css">
+<body>
+<header><div class="brand"><span class="mark"></span>SidBlackOS <i>VM</i></div><button id="info" aria-label="说明" data-icon="info"></button></header>
+<main>
+<section id="home">
+<div class="hero">
+<div class="row"><b id="state">已关机</b><small><span id="vmid"></span></small></div>
+<svg id="wave" viewBox="0 0 360 166" preserveAspectRatio="none"></svg>
+<div class="identity"><h1>Alpine Linux</h1><span><span id="spec"></span></span></div>
+<button class="primary" id="start">启动虚拟机</button></div>
+<div class="row" id="tools" hidden><button id="pause">暂停</button><button id="stop">保存并关闭</button></div>
+<button class="strip" id="policy"><span data-icon="shield-check"></span>离线　·　无共享目录　·　本地快照<span data-icon="chevron-right"></span></button>
+<div class="row cap"><b>工作区</b><button id="more">全部 <span data-icon="chevron-right"></span></button></div>
+<div id="quick"></div><div id="memo"></div>
+</section>
+<section id="console" hidden>
+<div class="row caption"><b id="status">离线</b><button id="reset">清屏</button></div>
+<div id="tty"></div>
+<div id="short"><button>Ctrl+C</button><button>Tab</button><button>Esc</button><button>↑</button><button>↓</button><button>←</button><button>→</button><button>⌫</button></div>
+<form id="form"><i>›</i><input type=text id="cmd" placeholder="输入命令，回车发送" enterkeyhint="send" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button id="enter" data-icon="corner-down-left" aria-label="发送"></button></form>
+</section>
+<section id="scripts" hidden>
+<div class="row caption"><b>脚本库</b><button id="newpy">+ Python</button><button id="new" data-icon="plus" aria-label="新建">Bash</button></div>
+<div id="files"></div>
+<div class="row"><input id="name" maxlength="36" placeholder="脚本名称" autocapitalize="off"><button id="remove" data-icon="trash-2" aria-label="删除"></button></div>
+<div id="editor"><pre id="nums"></pre><pre id="paint"></pre><textarea wrap="off" id="code" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="#!/bin/bash"></textarea></div>
+<div class="tiny" id="saved">自动保存在应用内</div>
+<button class="primary" id="exec">在虚拟机运行</button>
+<p>按 .py 后缀运行 Python，其余运行 Bash · 单次 16 KiB。仅运行你理解的脚本。</p>
+</section>
+<section id="utilities" hidden>
+<div id="catalog"><h2>工具</h2><div id="links"></div></div>
+<div id="toolpage" hidden><button id="backtools"><span data-icon="arrow-left"></span>全部工具</button><h2 id="toolname"></h2><div id="work"></div></div>
+</section></main>
+<nav><button data-icon="layers">主机</button><button data-icon="square-terminal">终端</button><button data-icon="file-code-2">脚本</button><button data-icon="wrench">工具</button></nav>
+<div id="modal" hidden><div class="panel"><div class="row"><strong id="title"></strong><button id="close" data-icon="x" aria-label="关闭"></button></div><div id="details"></div><button id="confirm" class="primary">确定</button></div></div>
+<script src="icons.js"></script><script src="notices.js"></script><script src="xterm.js"></script><script src="libv86.js"></script><script src="vm.js"></script><script src="tools.js"></script>
+<script src="studio.js"></script></body></html>

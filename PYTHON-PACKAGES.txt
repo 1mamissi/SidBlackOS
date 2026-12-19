@@ -1,0 +1,86 @@
+Alpine v3.21/main/x86  https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86/
+Source recipes: https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.21-stable/main/
+
+gdbm-1.24-r0.apk
+url = https://www.gnu.org/software/gdbm/
+origin = gdbm
+commit = cf76e1b436494c60e0c188400007dbf78bbff5f0
+license = GPL-3.0-or-later
+
+libbz2-1.0.8-r6.apk
+url = https://sourceware.org/bzip2/
+origin = bzip2
+commit = 33283848034c9885d984c8e8697c645c57324938
+license = bzip2-1.0.6
+
+libcrypto3-3.3.7-r2.apk
+url = https://www.openssl.org/
+origin = openssl
+commit = a254386dfe34f70a05bdb8b2a3d7a5b20b6f076e
+license = Apache-2.0
+
+libexpat-2.11.0-r0.apk
+url = https://libexpat.github.io/
+origin = expat
+commit = b2ef7d241ffea91949adb9f1cb3dd158e325974f
+license = MIT
+
+libffi-3.8.2-r0.apk
+url = https://sourceware.org/libffi/
+origin = libffi
+commit = 427b75608d74f1379013bf70af44e64ee4c5e160
+license = MIT
+
+libgcc-14.2.0-r4.apk
+url = https://gcc.gnu.org
+origin = gcc
+commit = 1a03a2a9c9e77f1a07d48b6f6805e72c8c63c03f
+license = GPL-2.0-or-later AND LGPL-2.1-or-later
+
+libpanelw-6.5_p20241006-r3.apk
+url = https://invisible-island.net/ncurses/
+origin = ncurses
+commit = 2cf24c798675a7f7deb2603c350d4adc7b59c8bb
+license = X11
+
+libssl3-3.3.7-r2.apk
+url = https://www.openssl.org/
+origin = openssl
+commit = a254386dfe34f70a05bdb8b2a3d7a5b20b6f076e
+license = Apache-2.0
+
+libstdc++-14.2.0-r4.apk
+url = https://gcc.gnu.org
+origin = gcc
+commit = 1a03a2a9c9e77f1a07d48b6f6805e72c8c63c03f
+license = GPL-2.0-or-later AND LGPL-2.1-or-later
+
+mpdecimal-4.0.0-r0.apk
+url = https://www.bytereef.org/mpdecimal/index.html
+origin = mpdecimal
+commit = 2eb73f6cb661fb3582606482331ad083155f18e8
+license = BSD-2-Clause
+
+python3-3.12.16-r0.apk
+url = https://www.python.org/
+origin = python3
+commit = c8a95d62be52f67eea6f352d9407de796446df71
+license = PSF-2.0
+
+sqlite-libs-3.48.0-r4.apk
+url = https://www.sqlite.org/
+origin = sqlite
+commit = ee0eac4d746e3a414cacb3186b3577ccc4342c07
+license = blessing
+
+xz-libs-5.8.5-r0.apk
+url = https://tukaani.org/xz/
+origin = xz
+commit = 72d3c0c786a88a31a62cecf20379a47242a4dbf3
+license = GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later
+
+zlib-1.4-r0.apk
+url = https://zlib.net/
+origin = zlib
+commit = d3332621d44c2c4cf52e52217b16674db190212c
+license = Zlib
