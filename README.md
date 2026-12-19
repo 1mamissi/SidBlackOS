@@ -1,6 +1,8 @@
 # SidBlackOS VM 3.0
 
-独立 Android 应用 studio.sid.blackvm。v86 在 WebView 内模拟 32 位 x86，启动 Alpine 3.21 系列的 Linux 6.12.114-0-virt。包含 Bash、BusyBox 和 CPython 3.12.16。无软件仓库、图形桌面和外网。还需 IndexedDB 和 Compression Streams 支持快照。需支持 WebAssembly 和 blob Worker 的现代 Android System WebView。
+作者：SidBlack（[@1mamissi](https://github.com/1mamissi)）
+
+隐私优先的离线一次性 Linux 沙箱。独立 Android 应用 studio.sid.blackvm。v86 在 WebView 内模拟 32 位 x86，启动 Alpine 3.21 系列的 Linux 6.12.114-0-virt。包含 Bash、BusyBox 和 CPython 3.12.16。不申请 Android 权限，无网络，无宿主目录挂载；guest 工作盘在内存中，关闭虚拟机后即消失，除非主动保存快照。无软件仓库、图形桌面和外网。还需 IndexedDB 和 Compression Streams 支持快照。需支持 WebAssembly 和 blob Worker 的现代 Android System WebView。
 
 ## 使用
 主机 → 启动虚拟机，等待 sid@vm:/work#。输入 uname -a、free -m、busybox --list 或 bash demo.sh。终端按回车发送一行。脚本标签页可以保存多个本地草稿，名字是标签，单次传输上限 16 KiB，客体 /bin/sidrun 通过串口接收文本，以 Python 3（文件名后缀 .py）或 Bash（其他名称）运行临时文件。运行前先退出交互式程序，等提示符出现。Ctrl+C 可以中断。主机页可以暂停、恢复及关机。点击主机的「保存并关闭」等到返回关机页，下次启动将恢复。直接退出、系统终止进程或重载页面会丢失未保存的更改。清除应用数据会清空脚本库。
